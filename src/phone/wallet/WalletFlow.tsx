@@ -22,6 +22,8 @@ export interface WalletFlowProps extends WalletStory {
   readonly step: number;
   /** Absolute frame when `step` began, for the entrance; omitted means settled. */
   readonly enteredAt?: number;
+  /** The wallet's balance shown as the source on the ticket (whole dong; default 1250000). */
+  readonly balance?: number;
   /** Any line of the screens to change. */
   readonly words?: Partial<WalletWords>;
 }
@@ -30,12 +32,12 @@ export interface WalletFlowProps extends WalletStory {
  * The wallet walk. Steps 2 and 3 share one confirm screen: the confirm keeps its own entrance settled at step 3 and only
  * the press animates, so the screen does not re-enter when the button is tapped.
  */
-export const WalletFlow = ({ shop, amount, note, time, step, enteredAt, words }: WalletFlowProps) => {
+export const WalletFlow = ({ shop, amount, note, time, step, enteredAt, balance = 1250000, words }: WalletFlowProps) => {
   const frame = useCurrentFrame();
   const s = Math.max(0, Math.min(WALLET_FINAL_STEP, Math.floor(step)));
   // Frames since this step began; a large number (settled) when the film gives no start frame.
   const t = enteredAt === undefined ? 999 : Math.max(0, frame - enteredAt);
-  const all = { ...payWordsOf({ shop, amount: `${amount.toLocaleString("de-DE")}đ`, note, time, source: "Số dư ví", sourceValue: "******đ", button: "Chuyển tiền", recipientSub: "Ví đã xác thực" }), ...words };
+  const all = { ...payWordsOf({ shop, amount: `${amount.toLocaleString("de-DE")}đ`, note, time, source: "Số dư ví", sourceValue: `${balance.toLocaleString("de-DE")}đ`, button: "Chuyển tiền", recipientSub: "Ví đã xác thực" }), ...words };
   const moments: ReadonlyArray<PayMoment> = ["empty", "typing", "confirm", "press", "done"];
   return (
     <PayScreenBox embedded={false} clock={clockOf(time)}>

@@ -11,6 +11,10 @@
   draw its whole screen per device (`Skin.Screen`); `ChatScript.ui` carries the app's own words (model, hint, sidebar).
 - `BankTransferFlow` and `WalletFlow` draw with the landing's payment screens (amount on the pad, ticket, receipt) in their own
   colours; both take an optional `words` to change any line. The older screens stay exported.
+- Screen skins sit in the reel's thin iPhone (`PhoneFrame thin`: 6 px bezel, titanium edge, Dynamic Island, home bar) and,
+  on the desktop, in a window with no title bar (`DesktopWindow bar={false}`); both are opt-in props, off by default.
+- `ZaloFileCard` (in `./chat`): Zalo's file bubble with the gift glyph on the red document, for a quote card.
+- `WalletFlow` shows the wallet balance as the source (`balance`, default 1.250.000đ) instead of a masked value.
 - Same API: `ChatScreen`, `BankTransferFlow`, `WalletFlow`, `PhoneFrame`, `LockScreen` and the rest keep their props.
 
 ## 0.1.0

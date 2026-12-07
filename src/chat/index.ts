@@ -3,6 +3,7 @@
 export * from "./ChatScreen";
 export * from "./ChatGptWindow";
 export * from "./ClaudeWindow";
+export { ZaloFileCard } from "./screens/zalo-phone";
 export * from "./devices";
 export * from "./parts";
 export * from "./registry";

@@ -117,11 +117,11 @@ export const ChatScreen = (props: ChatScreenProps) => {
   const Whole = skin.Screen?.[props.device];
   if (Whole !== undefined) {
     return props.device === "phone" ? (
-      <PhoneFrame scale={props.scale} style={props.style} bare>
+      <PhoneFrame scale={props.scale} style={props.style} bare thin>
         <div style={{ position: "absolute", inset: 0, overflow: "hidden" }}>{Whole({ ctx, items, rows, clock: clockAt(props.script, props.step, skin.id) })}</div>
       </PhoneFrame>
     ) : (
-      <DesktopWindow scale={props.scale} style={props.style} barBg={skin.desktop.barBg} title={skin.desktop.windowTitle}>
+      <DesktopWindow scale={props.scale} style={props.style} barBg={skin.desktop.barBg} title={skin.desktop.windowTitle} bar={false}>
         {Whole({ ctx, items, rows, clock: clockAt(props.script, props.step, skin.id) })}
       </DesktopWindow>
     );

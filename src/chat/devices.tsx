@@ -45,13 +45,18 @@ export interface PhoneFrameProps {
    * The bezel and the camera island stay, drawn on top of the children.
    */
   readonly bare?: boolean;
+  /** The reel's thin iPhone: a 6 px bezel, a titanium edge and the Dynamic Island, as the landing's phone frame draws it. */
+  readonly thin?: boolean;
   readonly style?: CSSProperties;
 }
 
 /** The camera island alone (drawn over a bare screen, where no status bar holds it). */
-const CameraIsland = () => (
-  <div style={{ position: "absolute", left: "50%", top: 11, width: 120, height: 34, marginLeft: -60, borderRadius: 20, background: "#0B0B0F", zIndex: 10 }} />
-);
+const CameraIsland = (props: { readonly thin?: boolean }) =>
+  props.thin === true ? (
+    <div style={{ position: "absolute", left: "50%", top: 11, width: 84, height: 36, marginLeft: -42, borderRadius: 18, background: "#000000", zIndex: 10 }} />
+  ) : (
+    <div style={{ position: "absolute", left: "50%", top: 11, width: 120, height: 34, marginLeft: -60, borderRadius: 20, background: "#0B0B0F", zIndex: 10 }} />
+  );
 
 /** The status bar: the clock on the left, signal, wifi and battery on the right, around the camera island. */
 const StatusBar = (props: { readonly clock: string; readonly bg: string; readonly fg: string }) => (
@@ -69,8 +74,11 @@ const StatusBar = (props: { readonly clock: string; readonly bg: string; readonl
 /** One phone: bezel, status bar, the children as the app, and the home indicator strip. */
 export const PhoneFrame = (props: PhoneFrameProps) => {
   const scale = props.scale ?? 1;
-  const outerW = PHONE_SCREEN.width + PHONE_BEZEL * 2;
-  const outerH = PHONE_SCREEN.height + PHONE_BEZEL * 2;
+  const thin = props.thin === true;
+  const bezel = thin ? 6 : PHONE_BEZEL;
+  const outerW = PHONE_SCREEN.width + bezel * 2;
+  const outerH = PHONE_SCREEN.height + bezel * 2;
+  const radius = thin ? Math.round(outerW * 0.159) : 62;
   return (
     // the outer box holds the scaled size so flex and grid parents place the phone by what is seen
     <div style={{ width: outerW * scale, height: outerH * scale, flexShrink: 0, ...props.style }}>
@@ -78,10 +86,10 @@ export const PhoneFrame = (props: PhoneFrameProps) => {
         style={{
           width: outerW,
           height: outerH,
-          padding: PHONE_BEZEL,
-          borderRadius: 62,
-          background: "#16181D",
-          boxShadow: "0 0 0 2px #3A3F4A, 0 30px 70px rgba(17,24,39,0.35)",
+          padding: bezel,
+          borderRadius: radius,
+          background: thin ? "#050506" : "#16181D",
+          boxShadow: thin ? "0 0 0 2.5px #2E3238, 0 0 0 3.5px #8A9099, 0 0 0 5px #3A3F47, 0 50px 90px -30px rgba(17,24,39,.55)" : "0 0 0 2px #3A3F4A, 0 30px 70px rgba(17,24,39,0.35)",
           boxSizing: "border-box",
           fontFamily: DEVICE_FONT,
           transform: `scale(${scale})`,
@@ -90,12 +98,15 @@ export const PhoneFrame = (props: PhoneFrameProps) => {
       >
         <div
           data-phone-screen="true"
-          style={{ width: PHONE_SCREEN.width, height: PHONE_SCREEN.height, borderRadius: 48, overflow: "hidden", background: props.screenBg ?? "#FFFFFF", display: "flex", flexDirection: "column", position: "relative" }}
+          style={{ width: PHONE_SCREEN.width, height: PHONE_SCREEN.height, borderRadius: thin ? radius - bezel : 48, overflow: "hidden", background: props.screenBg ?? "#FFFFFF", display: "flex", flexDirection: "column", position: "relative" }}
         >
           {props.bare === true ? null : <StatusBar clock={props.clock ?? "9:41"} bg={props.statusBg ?? "#FFFFFF"} fg={props.statusFg ?? "#111827"} />}
           <div style={{ flex: 1, minHeight: 0, display: "flex", flexDirection: "column", position: "relative" }}>{props.children}</div>
           {props.bare === true ? (
-            <CameraIsland />
+            <>
+              <CameraIsland thin={thin} />
+              {thin ? <div style={{ position: "absolute", left: 128, bottom: 8, width: 134, height: 5, borderRadius: 3, background: "#000000", zIndex: 10 }} /> : null}
+            </>
           ) : (
             <div style={{ height: PHONE_HOME_H, flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", background: props.homeBg ?? "#FFFFFF" }}>
               <div style={{ width: 134, height: 5, borderRadius: 3, background: props.homeFg ?? "#111827" }} />
@@ -119,6 +130,8 @@ export interface DesktopWindowProps {
   readonly barFg?: string;
   /** The window's body background. */
   readonly bg?: string;
+  /** Draw the neutral window bar on top (default true); off, the app starts at its own top bar. */
+  readonly bar?: boolean;
   /** Uniform scale (1 = 1280x960). The outer box keeps the scaled size. */
   readonly scale?: number;
   readonly style?: CSSProperties;
@@ -133,10 +146,10 @@ export const DesktopWindow = (props: DesktopWindowProps) => {
         style={{
           width: DESKTOP_WINDOW.width,
           height: DESKTOP_WINDOW.height,
-          borderRadius: 14,
+          borderRadius: props.bar === false ? 12 : 14,
           overflow: "hidden",
           background: props.bg ?? "#FFFFFF",
-          boxShadow: "0 0 0 1px rgba(17,24,39,0.14), 0 24px 64px rgba(17,24,39,0.18)",
+          boxShadow: props.bar === false ? "0 40px 90px -30px rgba(17,24,39,.45), 0 0 0 1px rgba(17,24,39,.08)" : "0 0 0 1px rgba(17,24,39,0.14), 0 24px 64px rgba(17,24,39,0.18)",
           display: "flex",
           flexDirection: "column",
           fontFamily: DEVICE_FONT,
@@ -145,6 +158,7 @@ export const DesktopWindow = (props: DesktopWindowProps) => {
         }}
       >
         {/* the window bar: three neutral dots and an optional title; no app mark */}
+        {props.bar === false ? null : (
         <div style={{ height: DESKTOP_BAR_H, flexShrink: 0, display: "flex", alignItems: "center", gap: 8, padding: "0 16px", background: props.barBg ?? "#ECEAE4", borderBottom: "1px solid rgba(17,24,39,0.10)", position: "relative" }}>
           {[0, 1, 2].map((dot) => (
             <span key={dot} style={{ width: 12, height: 12, borderRadius: 6, background: "rgba(17,24,39,0.18)" }} />
@@ -153,6 +167,7 @@ export const DesktopWindow = (props: DesktopWindowProps) => {
             <span style={{ position: "absolute", left: 120, right: 120, textAlign: "center", fontSize: 13.5, fontWeight: 500, color: props.barFg ?? "#4B5563", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{props.title}</span>
           )}
         </div>
+        )}
         <div style={{ flex: 1, minHeight: 0, display: "flex" }}>
           {props.rail === undefined || props.rail === null ? null : <div style={{ flexShrink: 0, height: "100%", display: "flex" }}>{props.rail}</div>}
           <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", position: "relative" }}>{props.children}</div>

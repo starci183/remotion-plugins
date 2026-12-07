@@ -81,6 +81,19 @@ const HeadIcon = (props: { readonly x: number; readonly name: "video" | "search"
 
 const senderOf = (shown: ShownItem | undefined): string | undefined => (shown !== undefined && "from" in shown.item ? shown.item.from : undefined);
 
+/** A file bubble as Zalo draws it (the landing's quote): the red document with a gift glyph, its name and its line under it. Use as a card item's body. */
+export const ZaloFileCard = (props: { readonly name: string; readonly line: string }) => (
+  <div style={{ display: "flex", gap: 15, alignItems: "center", width: 241, height: 55 }}>
+    <span style={{ width: 35, height: 45, marginLeft: 9, borderRadius: 4, background: "linear-gradient(180deg, #F94A4A, #F47575)", color: ZALO.white, display: "grid", placeItems: "center", clipPath: "polygon(0 0, 72% 0, 100% 22%, 100% 100%, 0 100%)" }}>
+      <Glyph name="gift" size={18} weight={2} />
+    </span>
+    <span>
+      <span style={{ display: "block", fontSize: 17.5, fontWeight: 500, lineHeight: "22px" }}>{props.name}</span>
+      <span style={{ fontSize: 15.5, color: ZALO.muted, lineHeight: "20px" }}>{props.line}</span>
+    </span>
+  </div>
+);
+
 /** Zalo's phone screen. */
 export const ZaloPhone = (props: ScreenProps & { readonly skin: Skin }) => {
   const frame = useCurrentFrame();
