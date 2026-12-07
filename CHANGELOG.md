@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2
+
+- `ChatScreen` takes `thin` to put a phone skin (Messenger, Telegram, the assistants on the phone) in the reel's thin iPhone, as
+  `PhoneFrame thin` does. Nothing else changes.
+- `PhoneFrame thin` with its status bar (not bare) now draws the thin frame's narrow Dynamic Island too.
+
 ## 0.1.1
 
 - New, copied verbatim from the approved landing reels and decoupled from it (words and beats as props, no site types):

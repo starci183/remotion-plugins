@@ -1,6 +1,6 @@
 {
   "name": "@starci/remotion-plugins",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Remotion pieces that redraw real apps for product films: iPhone and browser frames, pointer, spotlight, confetti, step camera, voice sync, captions, chat app skins (Zalo, Messenger, Telegram, Claude-style, ChatGPT-style), Vietnamese payment and tool screens (MoMo, ZaloPay, SePay, VietinBank, MISA, Gmail), bank, wallet and phone-system screens.",
   "license": "MIT",
   "author": "starci183",

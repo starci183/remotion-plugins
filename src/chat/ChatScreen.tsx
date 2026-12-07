@@ -23,6 +23,8 @@ export interface ChatScreenProps {
   readonly conversations?: ReadonlyArray<ConversationRow>;
   /** Uniform scale of the device. */
   readonly scale?: number;
+  /** On the phone, the reel's thin iPhone (6 px bezel, titanium edge) instead of the thick one. Skins that draw their whole screen always use it. */
+  readonly thin?: boolean;
   readonly style?: CSSProperties;
 }
 
@@ -135,7 +137,7 @@ export const ChatScreen = (props: ChatScreenProps) => {
   );
   if (props.device === "phone") {
     return (
-      <PhoneFrame scale={props.scale} style={props.style} clock={clockAt(props.script, props.step, skin.id)} statusBg={skin.phone.statusBg} statusFg={skin.phone.statusFg} homeBg={skin.phone.homeBg}>
+      <PhoneFrame scale={props.scale} style={props.style} thin={props.thin} clock={clockAt(props.script, props.step, skin.id)} statusBg={skin.phone.statusBg} statusFg={skin.phone.statusFg} homeBg={skin.phone.homeBg}>
         {pane}
       </PhoneFrame>
     );

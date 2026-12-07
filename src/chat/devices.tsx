@@ -59,10 +59,14 @@ const CameraIsland = (props: { readonly thin?: boolean }) =>
   );
 
 /** The status bar: the clock on the left, signal, wifi and battery on the right, around the camera island. */
-const StatusBar = (props: { readonly clock: string; readonly bg: string; readonly fg: string }) => (
+const StatusBar = (props: { readonly clock: string; readonly bg: string; readonly fg: string; readonly thin?: boolean }) => (
   <div style={{ height: PHONE_STATUS_H, flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 30px 0 36px", position: "relative", background: props.bg }}>
     <span style={{ fontSize: 16, fontWeight: 600, color: props.fg, letterSpacing: -0.2 }}>{props.clock}</span>
-    <div style={{ position: "absolute", left: "50%", top: 11, width: 120, height: 34, marginLeft: -60, borderRadius: 20, background: "#0B0B0F" }} />
+    {props.thin === true ? (
+      <div style={{ position: "absolute", left: "50%", top: 11, width: 84, height: 36, marginLeft: -42, borderRadius: 18, background: "#000000" }} />
+    ) : (
+      <div style={{ position: "absolute", left: "50%", top: 11, width: 120, height: 34, marginLeft: -60, borderRadius: 20, background: "#0B0B0F" }} />
+    )}
     <span style={{ display: "flex", gap: 5, alignItems: "center" }}>
       <SignalIcon style={iconStyle(17, props.fg)} strokeWidth={2.2} />
       <WifiIcon style={iconStyle(17, props.fg)} strokeWidth={2.2} />
@@ -100,7 +104,7 @@ export const PhoneFrame = (props: PhoneFrameProps) => {
           data-phone-screen="true"
           style={{ width: PHONE_SCREEN.width, height: PHONE_SCREEN.height, borderRadius: thin ? radius - bezel : 48, overflow: "hidden", background: props.screenBg ?? "#FFFFFF", display: "flex", flexDirection: "column", position: "relative" }}
         >
-          {props.bare === true ? null : <StatusBar clock={props.clock ?? "9:41"} bg={props.statusBg ?? "#FFFFFF"} fg={props.statusFg ?? "#111827"} />}
+          {props.bare === true ? null : <StatusBar thin={thin} clock={props.clock ?? "9:41"} bg={props.statusBg ?? "#FFFFFF"} fg={props.statusFg ?? "#111827"} />}
           <div style={{ flex: 1, minHeight: 0, display: "flex", flexDirection: "column", position: "relative" }}>{props.children}</div>
           {props.bare === true ? (
             <>
