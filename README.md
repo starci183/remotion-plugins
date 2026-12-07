@@ -33,6 +33,14 @@ Peer dependencies: `react` 18 or later, `remotion` 4.
 | `@starci/remotion-plugins/phone/system` | `StatusBar`, `LockScreen`, `PushBanner`, `NotificationShade`, `HomeScreen`, `AppSwitch`, preset `PhoneApp`s |
 | `@starci/remotion-plugins/fonts` | loads Inter, Be Vietnam Pro and Source Serif 4 into the render (import once) |
 
+## What is copied from where
+
+The ChatGPT and Claude desktop apps, Zalo on the phone, and the payment screens (amount on the pad, ticket to confirm,
+receipt) behind `WalletPayFlow`, `BankTransferFlow` and `WalletFlow` are pixel copies of an approved product landing's demo
+reels: same fonts, colours and spacing. Words that are not messages (the composer hint, the model picker, the sidebar) come
+from `ChatScript.ui`, with defaults. The Messenger and Telegram skins, the ChatGPT and Claude phone looks, the Zalo desktop and
+the bank history / balance and wallet history screens have no such reference and keep their own drawing.
+
 ## Logos and trademarks
 
 The package ships **no logo files**. MoMo, ZaloPay, SePay, Zalo, VietinBank, MISA, Gmail and the other names belong to their

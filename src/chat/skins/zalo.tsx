@@ -1,4 +1,5 @@
-// Zalo look (the customer's everyday messenger): the blue head (#0068FF to
+// Zalo look (the customer's everyday messenger). The phone is the approved landing screen (screens/zalo-phone.tsx); the
+// desktop, which the landing does not draw, is: the blue head (#0068FF to
 // #0190F3) under a blue status bar, a #E2E8F1 thread, own bubbles #E5EFFF, the other side's white with a soft shadow, the
 // composer with emoji, field, picture, voice and the blue send. Desktop: the blue icon bar, the conversation list, the
 // chat pane with a white head. No logo, no wordmark: the app is told only by its colours.
@@ -19,6 +20,7 @@ import {
 import { PaperAirplaneIcon } from "@heroicons/react/24/solid";
 import { Avatar, BubbleShell, ConversationList, IconBar, icon } from "../parts";
 import type { Skin, SkinCtx } from "../skin";
+import { ZaloPhone } from "../screens/zalo-phone";
 
 const ZBLUE = "#0068FF";
 const ZHEAD = "linear-gradient(90deg, #0068FF, #0190F3)";
@@ -114,5 +116,6 @@ export const zaloSkin: Skin = {
     />
   ),
   Composer,
+  Screen: { phone: (props) => <ZaloPhone {...props} skin={zaloSkin} /> },
   Divider: (props) => <div style={{ alignSelf: "center", fontSize: 12, color: MUTED, background: "#E5E7EB", borderRadius: 10, padding: "3px 10px" }}>{props.text}</div>,
 };

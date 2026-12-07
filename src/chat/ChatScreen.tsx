@@ -109,6 +109,23 @@ export const ChatScreen = (props: ChatScreenProps) => {
     step: props.step,
   };
   const items = itemsAt(props.script, props.step, skin.id);
+  // the open conversation leads the rail, its preview following the chat
+  const rows = [
+    { name: ctx.title, preview: previewAt(props.script, props.step, skin.id), time: clockAt(props.script, props.step, skin.id), avatar: ctx.peer.avatar, active: true },
+    ...(props.conversations ?? []).map((row) => ({ ...row, active: false })),
+  ];
+  const Whole = skin.Screen?.[props.device];
+  if (Whole !== undefined) {
+    return props.device === "phone" ? (
+      <PhoneFrame scale={props.scale} style={props.style} bare>
+        <div style={{ position: "absolute", inset: 0, overflow: "hidden" }}>{Whole({ ctx, items, rows, clock: clockAt(props.script, props.step, skin.id) })}</div>
+      </PhoneFrame>
+    ) : (
+      <DesktopWindow scale={props.scale} style={props.style} barBg={skin.desktop.barBg} title={skin.desktop.windowTitle}>
+        {Whole({ ctx, items, rows, clock: clockAt(props.script, props.step, skin.id) })}
+      </DesktopWindow>
+    );
+  }
   const pane = (
     <div style={{ flex: 1, minHeight: 0, display: "flex", flexDirection: "column", fontFamily: skin.font, color: skin.colors.ink, position: "relative" }}>
       {skin.Header({ ctx })}
@@ -123,11 +140,6 @@ export const ChatScreen = (props: ChatScreenProps) => {
       </PhoneFrame>
     );
   }
-  // the open conversation leads the rail, its preview following the chat
-  const rows = [
-    { name: ctx.title, preview: previewAt(props.script, props.step, skin.id), time: clockAt(props.script, props.step, skin.id), avatar: ctx.peer.avatar, active: true },
-    ...(props.conversations ?? []).map((row) => ({ ...row, active: false })),
-  ];
   return (
     <DesktopWindow scale={props.scale} style={props.style} barBg={skin.desktop.barBg} title={skin.desktop.windowTitle} rail={skin.desktop.Rail === undefined ? undefined : skin.desktop.Rail({ ctx, rows })}>
       {pane}

@@ -3,7 +3,7 @@
 // ChatScreen owns the layout (rows, avatars, scrolling, entrances); the skin only paints. Optional parts (Typing, Divider,
 // Tool, System) fall back to the shared ones in parts.tsx, tinted by the skin's colours.
 import type { CSSProperties, ReactNode } from "react";
-import type { ChatItem, ChatPerson, ChatScript, ConversationRow, MessageItem } from "./script";
+import type { ChatItem, ChatPerson, ChatScript, ConversationRow, MessageItem, ShownItem } from "./script";
 
 /** The two devices a chat can be drawn on. */
 export type ChatDevice = "phone" | "desktop";
@@ -49,6 +49,15 @@ export interface RailProps {
   readonly rows: ReadonlyArray<ConversationRow & { readonly active: boolean }>;
 }
 
+/** What a whole-screen skin draws from: the context, the items on screen (with their entrance) and the desktop rail's rows. */
+export interface ScreenProps {
+  readonly ctx: SkinCtx;
+  readonly items: ReadonlyArray<ShownItem>;
+  readonly rows: ReadonlyArray<ConversationRow & { readonly active: boolean }>;
+  /** The status bar's clock at this step. */
+  readonly clock: string;
+}
+
 export interface Skin {
   /** The registry key ("zalo"); also what `onlyIn` on an item matches. */
   readonly id: string;
@@ -77,4 +86,9 @@ export interface Skin {
   readonly Divider?: (props: { readonly ctx: SkinCtx; readonly text: string }) => ReactNode;
   readonly Tool?: (props: { readonly ctx: SkinCtx; readonly item: Extract<ChatItem, { readonly kind: "tool" }> }) => ReactNode;
   readonly System?: (props: { readonly ctx: SkinCtx; readonly text: string }) => ReactNode;
+  /**
+   * The app drawn whole for a device, copied pixel for pixel from a reference (the phone: a 390x844 screen that draws its own
+   * status bar; the desktop: the window's body under its bar). When set it replaces Header / thread / Composer / Rail there.
+   */
+  readonly Screen?: Partial<Record<ChatDevice, (props: ScreenProps) => ReactNode>>;
 }

@@ -1,3 +1,5 @@
+// The desktop is the approved landing screen (screens/chatgpt-desktop.tsx); the phone, which the landing does not
+// draw, keeps the look below.
 // A ChatGPT-style assistant look: a white page, one centered column, the user's message in a grey
 // #F4F4F4 bubble on the right, the reply as plain text with no bubble and no mark, a pulsing dot while it writes, and a
 // rounded pill composer. Desktop: a light left sidebar of chats. The phone's top bar shows the conversation's own title,
@@ -6,6 +8,7 @@ import { useCurrentFrame } from "remotion";
 import { ArrowUpIcon, Bars3Icon, ChevronDownIcon, MagnifyingGlassIcon, MicrophoneIcon, PencilSquareIcon, PlusIcon, PuzzlePieceIcon } from "@heroicons/react/24/outline";
 import { Avatar, BubbleShell, icon } from "../parts";
 import type { RailProps, Skin, SkinCtx } from "../skin";
+import { ChatGptDesktop } from "../screens/chatgpt-desktop";
 
 const INK = "#0D0D0D";
 const MUTED = "#5D5D5D";
@@ -103,6 +106,7 @@ export const chatgptSkin: Skin = {
       <BubbleShell skin={chatgptSkin} ctx={props.ctx} item={props.item} mine={false} paint={{ background: "#FFFFFF", color: INK, radius: 16, timeColor: MUTED, showTime: false, border: `1px solid ${LINE}` }} />
     ),
   Composer,
+  Screen: { desktop: (props) => <ChatGptDesktop {...props} skin={chatgptSkin} /> },
   Typing: () => <Writing />,
   Tool: (props) => (
     <div style={{ display: "inline-flex", alignItems: "center", gap: 8, height: 30, fontSize: 14, color: MUTED }}>

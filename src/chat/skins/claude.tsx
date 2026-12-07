@@ -1,3 +1,5 @@
+// The desktop is the approved landing screen (screens/claude-desktop.tsx); the phone, which the landing does not
+// draw, keeps the look below.
 // Claude look: the warm #FAF9F5 page, one centered 720px column on desktop,
 // the user's message as a right-aligned #F0EEE6 bubble, the reply as plain serif text led by the spark (the only mark
 // drawn; it already stands in claude-chat.tsx), tool calls as collapsed grey rows, and the rounded white composer with the
@@ -18,6 +20,7 @@ const ClaudeMark = (props: { readonly size?: number }) => {
 };
 import { BubbleShell, icon, initialsOf } from "../parts";
 import type { Skin, SkinCtx } from "../skin";
+import { ClaudeDesktop } from "../screens/claude-desktop";
 
 const SERIF = "'Source Serif 4', Georgia, serif";
 const PAGE = "#FAF9F5";
@@ -147,6 +150,7 @@ export const claudeSkin: Skin = {
     );
   },
   Composer,
+  Screen: { desktop: (props) => <ClaudeDesktop {...props} skin={claudeSkin} /> },
   Typing: () => <Thinking />,
   Tool: (props) => (
     <div style={{ display: "inline-flex", alignItems: "center", gap: 9, height: 32, padding: "0 12px", border: `1px solid ${LINE}`, borderRadius: 8, fontSize: 14, color: MUTE, background: "#FFFFFF", fontFamily: FONT, marginLeft: 32 }}>

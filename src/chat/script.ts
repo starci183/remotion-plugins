@@ -45,6 +45,8 @@ export type MessageItem = Extract<ChatItem, { readonly kind: "text" | "image" | 
 
 /** A whole conversation. */
 export interface ChatScript {
+  /** The app's own words that are not messages (the composer hint, the model picker, the sidebar), by key; each skin has defaults. */
+  readonly ui?: Readonly<Record<string, string>>;
   readonly people: Readonly<Record<string, ChatPerson>>;
   /** Whose phone or window this is; their messages are on the right. */
   readonly me: string;

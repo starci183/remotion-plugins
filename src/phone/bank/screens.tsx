@@ -5,6 +5,8 @@
 //
 // Truth rules: no logo, no bank name, masked fake account numbers only, fake codes and amounts,
 // and never an OTP / password / PIN field. Icons are heroicons, never emoji or arrow glyphs.
+import { lookOf, PayScreenBox, PayWalk, payWordsOf, type PayMoment } from "../pay-screens";
+import type { WalletWords } from "../../providers/wallet";
 import React from "react";
 import {
   BanknotesIcon,
@@ -27,6 +29,7 @@ import {
   ShieldCheckIcon,
 } from "@heroicons/react/24/outline";
 import {
+  BankClock,
   Card,
   enter,
   Field,
@@ -456,23 +459,28 @@ export type BankTransferFlowProps = {
   stepFrame?: number;
   /** Skin; defaults to the green bank. */
   theme?: BankTheme;
+  /** Any line of the screens to change (titles, labels, the source account). */
+  words?: Partial<WalletWords>;
 };
 
 /**
- * Screens 1-4 driven by `step`:
- * 0 home, 1 type amount, 2 type note, 3 Tiếp tục pressed, 4 confirm, 5 Xác nhận pressed, 6 receipt.
+ * Screens driven by `step`, drawn with the approved landing's payment screens in the bank's colours:
+ * 0 the transfer page empty, 1 the amount typed on the pad, 2 typed, 3 Tiếp tục pressed, 4 the ticket to confirm,
+ * 5 Xác nhận pressed, 6 the receipt. `words` overrides any line. The older drawings (BankHome, BankTransferForm,
+ * BankConfirm, BankSuccess) stay exported for custom cuts.
  */
-export const BankTransferFlow = ({ shop, amount, note, time, step, stepFrame = SETTLED, theme = GREEN_BANK }: BankTransferFlowProps) => {
-  if (step <= STEP_HOME) return <BankHome theme={theme} stepFrame={stepFrame} />;
-  if (step === STEP_TYPE_AMOUNT)
-    return <BankTransferForm theme={theme} shop={shop} amount={amount} note={note} phase="amount" stepFrame={stepFrame} />;
-  if (step === STEP_TYPE_NOTE)
-    return <BankTransferForm theme={theme} shop={shop} amount={amount} note={note} phase="note" stepFrame={stepFrame} />;
-  if (step === STEP_CONTINUE)
-    return <BankTransferForm theme={theme} shop={shop} amount={amount} note={note} phase="done" stepFrame={stepFrame} />;
-  if (step === STEP_CONFIRM || step === STEP_CONFIRM_PRESS)
-    return <BankConfirm theme={theme} shop={shop} amount={amount} note={note} pressed={step === STEP_CONFIRM_PRESS} stepFrame={step === STEP_CONFIRM ? stepFrame : SETTLED} />;
-  return <BankSuccess theme={theme} shop={shop} amount={amount} note={note} time={time} stepFrame={stepFrame} />;
+export const BankTransferFlow = ({ shop, amount, note, time, step, stepFrame = SETTLED, theme = GREEN_BANK, words }: BankTransferFlowProps) => {
+  const embedded = useBankEmbedded();
+  const clock = React.useContext(BankClock);
+  const shown = typeof amount === "number" ? `${amount.toLocaleString("de-DE")}đ` : amount;
+  const all = { ...payWordsOf({ shop, amount: shown, note, time, source: "Tài khoản thanh toán", sourceValue: "**** 6688", button: "Tiếp tục", recipientSub: "Tài khoản ngân hàng" }), ...words };
+  const moments: ReadonlyArray<PayMoment> = ["empty", "typing", "typed", "send", "confirm", "press", "done"];
+  const moment = moments[Math.max(0, Math.min(STEP_SUCCESS, Math.floor(step)))] ?? "done";
+  return (
+    <PayScreenBox embedded={embedded} clock={clock}>
+      <PayWalk moment={moment} t={stepFrame} words={all} look={lookOf(theme)} />
+    </PayScreenBox>
+  );
 };
 
 // ---------------------------------------------------------------------------------------------
