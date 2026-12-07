@@ -5,6 +5,7 @@ export default defineConfig({
     index: "src/index.ts",
     "providers/index": "src/providers/index.ts",
     "chat/index": "src/chat/index.ts",
+    "phone/index": "src/phone/index.ts",
     "phone/bank/index": "src/phone/bank/index.ts",
     "phone/wallet/index": "src/phone/wallet/index.ts",
     "phone/system/index": "src/phone/system/index.ts",

@@ -27,6 +27,11 @@
       "import": "./dist/chat/index.js",
       "require": "./dist/chat/index.cjs"
     },
+    "./phone": {
+      "types": "./dist/phone/index.d.ts",
+      "import": "./dist/phone/index.js",
+      "require": "./dist/phone/index.cjs"
+    },
     "./phone/bank": {
       "types": "./dist/phone/bank/index.d.ts",
       "import": "./dist/phone/bank/index.js",

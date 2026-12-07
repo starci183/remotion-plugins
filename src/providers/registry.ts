@@ -46,24 +46,30 @@ export const PROVIDERS = {
 export type ProviderKey = keyof typeof PROVIDERS;
 
 /** Where the logo files come from: nowhere by default (word tiles); a film registers its own place. */
-let resolveAsset: (file: string) => string | null = () => null;
+/** What a file is: a logo (a tool's or provider's mark) or a picture in a message. */
+export type AssetKind = "logo" | "image";
+
+let resolveAsset: (file: string, kind: AssetKind) => string | null = () => null;
 
 /** Points the logo files at the film's own copies, e.g. (file) => staticFile(`logos/${file}`). Return null to keep a word tile. */
-export const setProviderAssetResolver = (resolve: (file: string) => string | null): void => {
+export const setProviderAssetResolver = (resolve: (file: string, kind: AssetKind) => string | null): void => {
   resolveAsset = resolve;
 };
+
+/** The URL of any file through the registered resolver (logos and message pictures), or null when none is registered. */
+export const assetUrl = (file: string, kind: AssetKind = "logo"): string | null => resolveAsset(file, kind);
 
 export const providerOf = (key: ProviderKey): Provider => PROVIDERS[key];
 
 /** The URL of a provider's logo, or null for a provider without one. */
 export const logoUrl = (key: ProviderKey): string | null => {
   const file = (PROVIDERS[key] as Provider).logo;
-  return file === null ? null : resolveAsset(file);
+  return file === null ? null : resolveAsset(file, "logo");
 };
 
 /** The URL of a provider's home-screen icon artwork. */
 export const iconUrl = (key: ProviderKey): string | null => {
   const provider = PROVIDERS[key] as Provider;
   const file = provider.icon ?? provider.logo;
-  return file === null ? null : resolveAsset(file);
+  return file === null ? null : resolveAsset(file, "logo");
 };

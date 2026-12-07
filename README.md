@@ -27,7 +27,8 @@ Peer dependencies: `react` 18 or later, `remotion` 4.
 |---|---|
 | `@starci/remotion-plugins` | frames (`progress`, `rise`, `arrive`, `typed`, `roll`, `countTo`, `formatVnd`), `Glyph`, `PhoneFrame`, `BrowserFrame`, `Pointer`, `Tap`, `Burst`, `Confetti`, `Spotlight`, `Link`, `DeviceShine`, `Camera`, `cameraAt`, `followSteps`, `voiceStarts`, `voiceShift`, `VoiceTrack`, `Caption`, `ReelTheme` / `DEFAULT_THEME` |
 | `@starci/remotion-plugins/providers` | `PROVIDERS`, `setProviderAssetResolver`, `ProviderLogo`, `AppIcon`; `ZaloChatScreen`, `GmailScreen`, `BankReceiptScreen`, `MisaBooksScreen`, `CrmRecordScreen`, `WalletPayFlow` (`MOMO_LOOK`, `ZALOPAY_LOOK`, `GENERIC_WALLET_LOOK`), `SePayScreen`, `HomeScreen`, `ToolPhone` |
-| `@starci/remotion-plugins/chat` | `ChatScreen`, `ChatScript`, `stepAt`, `SKINS` (`zalo`, `telegram`, `messenger`, `claude`, `chatgpt`), the `Skin` type to add your own |
+| `@starci/remotion-plugins/chat` | `ChatGptWindow`, `ClaudeWindow` (the landing's windows: `frame`, `words`, `at`, `stage`), `ChatScreen`, `ChatScript`, `stepAt`, `SKINS` (`zalo`, `telegram`, `messenger`, `claude`, `chatgpt`), the `Skin` type to add your own |
+| `@starci/remotion-plugins/phone` | `ToolPhone` (the landing's phone of a shop's tools: chat, mail, bank, books, CRM), `isStatusInkDark`, `ToolScreen`, `ToolPhoneWords`, `TOOL_PHONE_DARK` |
 | `@starci/remotion-plugins/phone/bank` | `BankTransferFlow`, `BankHome`, `BankConfirm`, `BankSuccess`, `BankHistory`, `BankBalanceChange`, `GREEN_BANK`, `PURPLE_BANK` |
 | `@starci/remotion-plugins/phone/wallet` | `WalletFlow`, `WalletHome`, `WalletScan`, `WalletConfirm`, `WalletSuccess`, `WalletHistory` |
 | `@starci/remotion-plugins/phone/system` | `StatusBar`, `LockScreen`, `PushBanner`, `NotificationShade`, `HomeScreen`, `AppSwitch`, preset `PhoneApp`s |
@@ -51,7 +52,7 @@ real logos puts them in its own `public/` and registers them once:
 import { staticFile } from "remotion";
 import { setProviderAssetResolver } from "@starci/remotion-plugins/providers";
 
-setProviderAssetResolver((file) => staticFile(`logos/${file}`)); // file: "momo.png", "sepay.svg", ... (PROVIDERS[key].logo)
+setProviderAssetResolver((file, kind) => staticFile(`${kind === "logo" ? "logos" : "pictures"}/${file}`)); // logos: "momo.png", "zalo.svg", ...
 ```
 
 The assistant skins and the bank, wallet and phone-system screens use no vendor mark at all.

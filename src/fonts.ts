@@ -8,4 +8,4 @@ import "@fontsource/be-vietnam-pro/600.css";
 import "@fontsource/be-vietnam-pro/700.css";
 import "@fontsource/source-serif-4/400.css";
 import "@fontsource/source-serif-4/600.css";
-export {};
+export { PHONE_FONT, APP_FONT, UI_FONT } from "./core/theme";
