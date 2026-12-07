@@ -1,0 +1,106 @@
+{
+  "name": "@starci/remotion-plugins",
+  "version": "0.1.0",
+  "description": "Remotion pieces that redraw real apps for product films: iPhone and browser frames, pointer, spotlight, confetti, step camera, voice sync, captions, chat app skins (Zalo, Messenger, Telegram, Claude-style, ChatGPT-style), Vietnamese payment and tool screens (MoMo, ZaloPay, SePay, VietinBank, MISA, Gmail), bank, wallet and phone-system screens.",
+  "license": "MIT",
+  "author": "starci183",
+  "type": "module",
+  "sideEffects": [
+    "./dist/fonts.*"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./providers": {
+      "types": "./dist/providers/index.d.ts",
+      "import": "./dist/providers/index.js",
+      "require": "./dist/providers/index.cjs"
+    },
+    "./chat": {
+      "types": "./dist/chat/index.d.ts",
+      "import": "./dist/chat/index.js",
+      "require": "./dist/chat/index.cjs"
+    },
+    "./phone/bank": {
+      "types": "./dist/phone/bank/index.d.ts",
+      "import": "./dist/phone/bank/index.js",
+      "require": "./dist/phone/bank/index.cjs"
+    },
+    "./phone/wallet": {
+      "types": "./dist/phone/wallet/index.d.ts",
+      "import": "./dist/phone/wallet/index.js",
+      "require": "./dist/phone/wallet/index.cjs"
+    },
+    "./phone/system": {
+      "types": "./dist/phone/system/index.d.ts",
+      "import": "./dist/phone/system/index.js",
+      "require": "./dist/phone/system/index.cjs"
+    },
+    "./fonts": {
+      "types": "./dist/fonts.d.ts",
+      "import": "./dist/fonts.js",
+      "require": "./dist/fonts.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "remotion",
+    "video",
+    "mockup",
+    "iphone",
+    "chat",
+    "zalo",
+    "messenger",
+    "telegram",
+    "momo",
+    "zalopay",
+    "sepay",
+    "vietnam"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p example/tsconfig.json",
+    "example:still": "remotion still example/index.ts plugins-demo out/plugins-demo.png --frame=300",
+    "example:render": "remotion render example/index.ts plugins-demo out/plugins-demo.mp4",
+    "studio": "remotion studio example/index.ts",
+    "prepublishOnly": "npm run typecheck && npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "remotion": ">=4.0.0"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource/be-vietnam-pro": "^5.3.0",
+    "@fontsource/source-serif-4": "^5.3.2",
+    "@heroicons/react": "^2.2.0"
+  },
+  "devDependencies": {
+    "@remotion/cli": "4.0.548",
+    "@types/react": "19.2.7",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.548",
+    "tsup": "8.5.0",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/starci183/remotion-plugins.git"
+  },
+  "homepage": "https://github.com/starci183/remotion-plugins#readme"
+}
