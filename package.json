@@ -1,7 +1,7 @@
 {
   "name": "@starci/remotion-plugins",
-  "version": "0.1.2",
-  "description": "Remotion pieces that redraw real apps for product films: iPhone and browser frames, pointer, spotlight, confetti, step camera, voice sync, captions, chat app skins (Zalo, Messenger, Telegram, Claude-style, ChatGPT-style), Vietnamese payment and tool screens (MoMo, ZaloPay, SePay, VietinBank, MISA, Gmail), bank, wallet and phone-system screens.",
+  "version": "0.1.3",
+  "description": "Remotion pieces that redraw real apps for product films: iPhone and browser frames, pointer, spotlight, confetti, step camera, voice sync, captions, chat app skins (Zalo, Messenger, Telegram, Claude-style, ChatGPT-style), Vietnamese payment and tool screens (MoMo, ZaloPay, SePay, VietinBank, MISA, Gmail), bank, wallet and phone-system screens, social screens (Facebook feed, Instagram post, reel and story, TikTok video).",
   "license": "MIT",
   "author": "starci183",
   "type": "module",
@@ -47,6 +47,11 @@
       "import": "./dist/phone/system/index.js",
       "require": "./dist/phone/system/index.cjs"
     },
+    "./social": {
+      "types": "./dist/social/index.d.ts",
+      "import": "./dist/social/index.js",
+      "require": "./dist/social/index.cjs"
+    },
     "./fonts": {
       "types": "./dist/fonts.d.ts",
       "import": "./dist/fonts.js",
@@ -71,7 +76,11 @@
     "momo",
     "zalopay",
     "sepay",
-    "vietnam"
+    "vietnam",
+    "facebook",
+    "instagram",
+    "tiktok",
+    "social"
   ],
   "scripts": {
     "build": "tsup",

@@ -9,6 +9,7 @@ export default defineConfig({
     "phone/bank/index": "src/phone/bank/index.ts",
     "phone/wallet/index": "src/phone/wallet/index.ts",
     "phone/system/index": "src/phone/system/index.ts",
+    "social/index": "src/social/index.ts",
     fonts: "src/fonts.ts",
   },
   format: ["esm", "cjs"],

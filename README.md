@@ -7,6 +7,7 @@ Remotion pieces for product films that show real apps at work, drawn pixel for p
 - a camera that follows a flow step by step;
 - voice lines kept in step with the picture, and captions (phụ đề);
 - chat apps as skins (Zalo, Messenger, Telegram, a Claude-style and a ChatGPT-style assistant), on a phone or a desktop window;
+- social screens (a Facebook feed post, an Instagram post, reel and story, a TikTok video), on a phone or a desktop window;
 - the Vietnamese tools a shop uses (Zalo OA chat, Gmail, VietinBank receipt, MISA books, a CRM record) and payments (MoMo,
   ZaloPay, a generic wallet, SePay);
 - a generic bank app, a generic e-wallet app and the phone system around them (lock screen, push banner, notification
@@ -32,6 +33,7 @@ Peer dependencies: `react` 18 or later, `remotion` 4.
 | `@starci/remotion-plugins/phone/bank` | `BankTransferFlow`, `BankHome`, `BankConfirm`, `BankSuccess`, `BankHistory`, `BankBalanceChange`, `GREEN_BANK`, `PURPLE_BANK` |
 | `@starci/remotion-plugins/phone/wallet` | `WalletFlow`, `WalletHome`, `WalletScan`, `WalletConfirm`, `WalletSuccess`, `WalletHistory` |
 | `@starci/remotion-plugins/phone/system` | `StatusBar`, `LockScreen`, `PushBanner`, `NotificationShade`, `HomeScreen`, `AppSwitch`, preset `PhoneApp`s |
+| `@starci/remotion-plugins/social` | `SocialScreen` (`app`: `facebook`, `instagram`, `instagram-reel`, `instagram-story`, `tiktok`), `FacebookPost`, `InstagramPost`, `InstagramReel`, `InstagramStory`, `TikTokVideo`, `SocialScript`, `socialStateAt`, `SOCIAL_DEVICES` |
 | `@starci/remotion-plugins/fonts` | loads Inter, Be Vietnam Pro and Source Serif 4 into the render (import once) |
 
 ## What is copied from where
@@ -107,6 +109,36 @@ const chat: ChatScript = {
 `app` is `zalo`, `telegram`, `messenger`, `claude` or `chatgpt`; `device` is `phone` or `desktop`. A skin only paints
 (header, bubble, composer, background); add one with a file like `src/chat/skins/zalo.tsx` and a line in the registry.
 
+## One post, any social screen
+
+```tsx
+import { stepAt } from "@starci/remotion-plugins/chat";
+import { SocialScreen, type SocialScript } from "@starci/remotion-plugins/social";
+
+const post: SocialScript = {
+  people: { me: { name: "Anh Bảy" }, shop: { name: "Trại cá giống Hồng Phát", verified: true } },
+  me: "me",
+  author: "shop",
+  time: "2 giờ",
+  text: "Lứa rô phi đơn tính mới về sáng nay.",
+  media: [{ kind: "video", file: "farm/pond.mp4" }],
+  stats: { likes: 1248, comments: 36, shares: 12 },
+  items: [
+    { kind: "comment", from: "me", text: "Giữ cho anh 5 ký nha." },
+    { kind: "like", from: "me" },
+    { kind: "sheet", open: true },
+  ],
+};
+
+<SocialScreen app="tiktok" device="phone" script={post} step={stepAt(frame, [20, 50, 80])} />;
+```
+
+Items land in order like a chat: `comment` (with `reply` to indent it), `typing`, `like` (from `me` turns the button on),
+`share`, `save`, `follow`, `views`, and `sheet` to slide the comment sheet up or down. `sponsored` turns the post into a paid
+one (Được tài trợ, the call-to-action bar). Media are pictures, clips (they play with the scene) or any drawn React node.
+The reel and the story are phone-only; the others take `device="desktop"` too. Look-alike layouts with plain icons: no app
+logo, no wordmark.
+
 ## Pointer, spotlight, confetti, links, captions
 
 ```tsx
@@ -150,6 +182,7 @@ npm run example:render   # out/plugins-demo.mp4
   camera on it, the owner presses Duyệt, the phone shows the Zalo reply, the MoMo payment, SePay's credit, the MISA entry,
   the Gmail invoice and the CRM record, lit with confetti; captions run along.
 - `chat-sheet`: one script in every chat skin, phone and desktop.
+- `social-sheet`, `social-sheet-ads`: one post in every social screen, phone and desktop, plain and sponsored.
 - `bank-sheet`, `wallet-sheet`, `phone-system-sheet`: every screen of the bank, wallet and phone system.
 
 ## License

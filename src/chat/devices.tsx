@@ -35,7 +35,7 @@ export interface PhoneFrameProps {
   /** Status bar background (any CSS background) and its foreground (clock and icons). */
   readonly statusBg?: string;
   readonly statusFg?: string;
-  /** The home strip background (usually the app's composer or tab bar colour) and the indicator colour. */
+  /** The home strip background (usually the app's composer or tab bar colour) and the indicator colour (on a bare thin screen too). */
   readonly homeBg?: string;
   readonly homeFg?: string;
   /** The screen's own background behind the children. */
@@ -109,7 +109,7 @@ export const PhoneFrame = (props: PhoneFrameProps) => {
           {props.bare === true ? (
             <>
               <CameraIsland thin={thin} />
-              {thin ? <div style={{ position: "absolute", left: 128, bottom: 8, width: 134, height: 5, borderRadius: 3, background: "#000000", zIndex: 10 }} /> : null}
+              {thin ? <div style={{ position: "absolute", left: 128, bottom: 8, width: 134, height: 5, borderRadius: 3, background: props.homeFg ?? "#000000", zIndex: 10 }} /> : null}
             </>
           ) : (
             <div style={{ height: PHONE_HOME_H, flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", background: props.homeBg ?? "#FFFFFF" }}>

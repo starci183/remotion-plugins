@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.3
+
+- New entry `./social`: one post (`SocialScript`) drawn as a Facebook feed post (phone app, desktop site), an Instagram
+  post (phone, desktop), reel and story (phone), and a TikTok video (phone, desktop), through `SocialScreen` or each
+  screen's own component. Comments, typing, likes, shares, saves, the follow and the comment sheet land step by step from
+  the same fractional `step` as `ChatScreen`; `sponsored` draws the paid variant. No logo, no wordmark.
+- `PhoneFrame bare thin` now colours its home bar with `homeFg` (black by default, as before).
+- Example compositions `social-sheet` and `social-sheet-ads`.
+
 ## 0.1.2
 
 - `ChatScreen` takes `thin` to put a phone skin (Messenger, Telegram, the assistants on the phone) in the reel's thin iPhone, as
